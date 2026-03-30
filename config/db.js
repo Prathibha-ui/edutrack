@@ -15,7 +15,7 @@ const pool = mysql.createPool({
   charset:            'utf8mb4',
 });
 
-// Test on startup
+// Test on startup (don't exit on failure in production)
 (async () => {
   try {
     const conn = await pool.getConnection();
@@ -23,7 +23,7 @@ const pool = mysql.createPool({
     conn.release();
   } catch (err) {
     console.error('❌  MySQL connection failed:', err.message);
-    process.exit(1);
+    // ⚠️ Removed process.exit(1) — let Vercel handle gracefully
   }
 })();
 
