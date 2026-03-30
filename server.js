@@ -69,10 +69,12 @@ app.use((err, req, res, next) => {
 });
 
 // ── Start ─────────────────────────────────────
-app.listen(PORT, () => {
-  console.log('\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-  console.log(`🎓  EduTrack running → http://localhost:${PORT}`);
-  console.log(`🗄️   Database         → ${process.env.DB_NAME}@${process.env.DB_HOST}`);
-  console.log(`🔐  Session           → MySQL store`);
-  console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n');
-});
+// ── Start (local) / Export (Vercel) ──────────
+if (process.env.NODE_ENV !== 'production') {
+  app.listen(PORT, () => {
+    console.log(`🎓 EduTrack running → http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;
+
